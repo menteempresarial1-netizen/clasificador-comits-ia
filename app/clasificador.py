@@ -9,7 +9,7 @@ import re  # Importamos re para separar las palabras del mensaje.
 # Cada categoría tiene varias palabras relacionadas.
 
 CATEGORIAS = {
-    "feat": ["feat", "agrega", "agregar", "nuevo", "nueva", "implementa"],
+    "feat": ["feat", "agrega", "nuevo", "nueva", "implementa"],
     "fix": ["fix", "corrige", "corregir", "error", "bug", "arregla"],
     "docs": ["docs", "documenta", "documentar", "readme", "manual"],
     "test": ["test", "tests", "prueba", "pruebas", "pytest"],
