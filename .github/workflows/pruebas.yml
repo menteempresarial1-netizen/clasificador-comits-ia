@@ -19,7 +19,7 @@ jobs:
     steps:
       # Descargamos una copia del repositorio.
       - name: Descargar proyecto
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Preparamos Python para ejecutar el codigo.
       - name: Preparar Python
