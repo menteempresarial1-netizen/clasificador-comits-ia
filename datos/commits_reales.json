@@ -1,0 +1,14 @@
+{
+  "id": "CR-0001",
+  "mensaje": "MENSAJE ORIGINAL DEL COMMIT",
+  "idioma": "es",
+  "categoria_esperada": "fix",
+  "repositorio": "propietario/nombre",
+  "url_commit": "ENLACE ORIGINAL DEL COMMIT",
+  "sha": "HASH DEL COMMIT",
+  "tiene_prefijo": false,
+  "evidencia": "DESCRIPCION DEL CAMBIO VERIFICADO",
+  "tipo_evidencia": "revision_del_cambio",
+  "estado": "verificado",
+  "conjunto": "evaluacion"
+}
