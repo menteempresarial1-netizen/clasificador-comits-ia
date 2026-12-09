@@ -72,6 +72,75 @@
       "tipo_evidencia": "prefijo_y_revision_del_cambio",
       "estado": "verificado",
       "conjunto": "evaluacion"
-    }
+    },
+      "id": "CR-0006",
+  "mensaje": "add `versionchanged` for ctx signature change",
+  "idioma": "en",
+  "categoria_esperada": "docs",
+  "repositorio": "pallets/flask",
+  "url_commit": "https://github.com/pallets/flask/commit/bfc8f983871dcadf0492578d9ab72d951b34c19c",
+  "sha": "bfc8f983871dcadf0492578d9ab72d951b34c19c",
+  "tiene_prefijo": false,
+  "evidencia": "Se actualizo la documentacion de update_template_context con informacion sobre cambios de version. El commit tambien contiene modificaciones de codigo.",
+  "tipo_evidencia": "revision_del_cambio",
+  "estado": "verificado",
+  "conjunto": "evaluacion"
+},
+{
+  "id": "CR-0007",
+  "mensaje": "drop support for Python 3.10 (#6168)",
+  "idioma": "en",
+  "categoria_esperada": "chore",
+  "repositorio": "pallets/flask",
+  "url_commit": "https://github.com/pallets/flask/commit/728c5e440af704a786384159184f695cf04ecbe7",
+  "sha": "728c5e440af704a786384159184f695cf04ecbe7",
+  "tiene_prefijo": false,
+  "evidencia": "Se actualizaron configuraciones, dependencias de compatibilidad y matrices de pruebas para retirar el soporte de Python 3.10.",
+  "tipo_evidencia": "revision_del_cambio",
+  "estado": "verificado",
+  "conjunto": "evaluacion"
+},
+{
+  "id": "CR-0008",
+  "mensaje": "support query in methodview",
+  "idioma": "en",
+  "categoria_esperada": "feat",
+  "repositorio": "pallets/flask",
+  "url_commit": "https://github.com/pallets/flask/commit/2a8a38b051fc248865730bf3511bf2e2ea325e81",
+  "sha": "2a8a38b051fc248865730bf3511bf2e2ea325e81",
+  "tiene_prefijo": false,
+  "evidencia": "Se incorporo el metodo query a los metodos HTTP admitidos por MethodView.",
+  "tipo_evidencia": "revision_del_cambio",
+  "estado": "verificado",
+  "conjunto": "evaluacion"
+},
+{
+  "id": "CR-0009",
+  "mensaje": "Fixed #37525 -- Stopped resolving annotation names after relations.",
+  "idioma": "en",
+  "categoria_esperada": "fix",
+  "repositorio": "django/django",
+  "url_commit": "https://github.com/django/django/commit/f10b8bdb493e9dddea3cd3ac52ddf6a32cf35a1b",
+  "sha": "f10b8bdb493e9dddea3cd3ac52ddf6a32cf35a1b",
+  "tiene_prefijo": false,
+  "evidencia": "Se corrigio la resolucion de anotaciones despues de relaciones y se agregaron pruebas de regresion.",
+  "tipo_evidencia": "revision_del_cambio",
+  "estado": "verificado",
+  "conjunto": "evaluacion"
+},
+{
+  "id": "CR-0010",
+  "mensaje": "Refs #37352 -- Added tests for server_time handling in ServerFormatter.",
+  "idioma": "en",
+  "categoria_esperada": "test",
+  "repositorio": "django/django",
+  "url_commit": "https://github.com/django/django/commit/14f856a279c863a9152bb625705f8320694ba49e",
+  "sha": "14f856a279c863a9152bb625705f8320694ba49e",
+  "tiene_prefijo": false,
+  "evidencia": "Se agregaron pruebas para comprobar el comportamiento de server_time en ServerFormatter.",
+  "tipo_evidencia": "revision_del_cambio",
+  "estado": "verificado",
+  "conjunto": "evaluacion"
+}
   ]
 }
