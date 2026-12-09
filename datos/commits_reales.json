@@ -1,14 +1,77 @@
+
 {
-  "id": "CR-0001",
-  "mensaje": "MENSAJE ORIGINAL DEL COMMIT",
-  "idioma": "es",
-  "categoria_esperada": "fix",
-  "repositorio": "propietario/nombre",
-  "url_commit": "ENLACE ORIGINAL DEL COMMIT",
-  "sha": "HASH DEL COMMIT",
-  "tiene_prefijo": false,
-  "evidencia": "DESCRIPCION DEL CAMBIO VERIFICADO",
-  "tipo_evidencia": "revision_del_cambio",
-  "estado": "verificado",
-  "conjunto": "evaluacion"
+  "version_coleccion": "0.1",
+  "descripcion": "Primera coleccion de commits reales publicos y verificables.",
+  "registros": [
+    {
+      "id": "CR-0001",
+      "mensaje": "fix(core): avoid leaking TracingSnapshot on no-op notify and ApplicationRef destroy",
+      "idioma": "en",
+      "categoria_esperada": "fix",
+      "repositorio": "angular/angular",
+      "url_commit": "https://github.com/angular/angular/commit/0af5e2a2b8b56d7a63557985bb77873e7f95f3f9",
+      "sha": "0af5e2a2b8b56d7a63557985bb77873e7f95f3f9",
+      "tiene_prefijo": true,
+      "evidencia": "Se corrigio la liberacion de TracingSnapshot y se agregaron pruebas relacionadas.",
+      "tipo_evidencia": "prefijo_y_revision_del_cambio",
+      "estado": "verificado",
+      "conjunto": "evaluacion"
+    },
+    {
+      "id": "CR-0002",
+      "mensaje": "refactor(compiler-cli): return sorted IndexedComponent[] from getIndexedComponents",
+      "idioma": "en",
+      "categoria_esperada": "refactor",
+      "repositorio": "angular/angular",
+      "url_commit": "https://github.com/angular/angular/commit/c0cfaf51f0b71bc94bfdc5b2948e51445e589f39",
+      "sha": "c0cfaf51f0b71bc94bfdc5b2948e51445e589f39",
+      "tiene_prefijo": true,
+      "evidencia": "Se reorganizo el resultado del indexador y se cambio su estructura de datos.",
+      "tipo_evidencia": "prefijo_y_revision_del_cambio",
+      "estado": "verificado",
+      "conjunto": "evaluacion"
+    },
+    {
+      "id": "CR-0003",
+      "mensaje": "docs: scope MCP config and deployment instructions in angular-developer skill",
+      "idioma": "en",
+      "categoria_esperada": "docs",
+      "repositorio": "angular/angular",
+      "url_commit": "https://github.com/angular/angular/commit/c0ea7173de38d8266a6b09d6bcf97e5300426767",
+      "sha": "c0ea7173de38d8266a6b09d6bcf97e5300426767",
+      "tiene_prefijo": true,
+      "evidencia": "Se modificaron instrucciones y archivos de documentacion del proyecto.",
+      "tipo_evidencia": "prefijo_y_revision_del_cambio",
+      "estado": "verificado",
+      "conjunto": "evaluacion"
+    },
+    {
+      "id": "CR-0004",
+      "mensaje": "build: update all non-major dependencies",
+      "idioma": "en",
+      "categoria_esperada": "build",
+      "repositorio": "angular/angular",
+      "url_commit": "https://github.com/angular/angular/commit/7bbc1430eeddaf3e65cc22bf22186865e78c800f",
+      "sha": "7bbc1430eeddaf3e65cc22bf22186865e78c800f",
+      "tiene_prefijo": true,
+      "evidencia": "Se actualizaron dependencias y archivos de configuracion del sistema de compilacion.",
+      "tipo_evidencia": "prefijo_y_revision_del_cambio",
+      "estado": "verificado",
+      "conjunto": "evaluacion"
+    },
+    {
+      "id": "CR-0005",
+      "mensaje": "test: expand coverage for request, response and view behavior (#7112)",
+      "idioma": "en",
+      "categoria_esperada": "test",
+      "repositorio": "expressjs/express",
+      "url_commit": "https://github.com/expressjs/express/commit/1c6f1b0fe4000977b9a7b4f34097e4d527dd9824",
+      "sha": "1c6f1b0fe4000977b9a7b4f34097e4d527dd9824",
+      "tiene_prefijo": true,
+      "evidencia": "Se ampliaron las pruebas de solicitudes, respuestas y vistas.",
+      "tipo_evidencia": "prefijo_y_revision_del_cambio",
+      "estado": "verificado",
+      "conjunto": "evaluacion"
+    }
+  ]
 }
