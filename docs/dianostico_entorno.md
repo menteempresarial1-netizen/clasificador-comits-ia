@@ -1,121 +1,104 @@
 
 # Diagnostico del entorno de desarrollo
 
+**Proyecto:** Clasificador de commits con IA  
 **Autor:** Jose Jamir Poloche Vargas  
-**Proyecto:** Clasificador de mensajes de commits con inteligencia artificial  
-**Actividad:** AA1 - Preparacion del entorno de trabajo  
-
----
+**Fecha del diagnostico:** 9 de diciembre de 2026  
+**Sistema de trabajo:** Windows y GitHub
 
 # 1. Objetivo
 
-Identificar los recursos de hardware y software disponibles para desarrollar el proyecto, reconocer sus limitaciones y seleccionar una estrategia tecnica que permita cumplir los requisitos de la guia SENA.
+Registrar las caracteristicas del equipo y comprobar las herramientas disponibles para preparar el entorno de desarrollo del proyecto.
 
-El diagnostico servira como fundamento para elegir las herramientas, el motor de inferencia y la arquitectura de despliegue.
+Este documento sirve como evidencia de la actividad de preparacion del entorno y como referencia para tomar decisiones tecnicas.
 
-# 2. Equipo disponible
+# 2. Caracteristicas verificadas
 
-El equipo principal registrado para el desarrollo es:
-
-| Componente | Caracteristica |
+| Elemento | Resultado |
 |---|---|
-| Equipo | Acer Aspire 4253 |
-| Procesador | AMD E-350 |
-| Memoria RAM | 2 GB |
-| Graficos | AMD Radeon HD 6310 |
-| Almacenamiento | SSD de 224 GB |
-| Sistema operativo | Windows 10 Pro |
-| Version | 22H2 |
-| Compilacion registrada | 19045 |
+| Sistema operativo | Microsoft Windows 10 |
+| Version del sistema | 10.0.19045.6466 |
+| Arquitectura | AMD64 (64 bits) |
+| Procesadores logicos | 2 |
+| Python | 3.14.10 |
+| Comando python | Disponible |
+| Comando py | Disponible |
 
-Estos datos describen el equipo de desarrollo. No se deben confundir con los recursos de una maquina de ejecucion en la nube o de GitHub Actions.
+# 3. Herramientas no encontradas desde CMD
 
-# 3. Analisis de limitaciones
-
-Las principales limitaciones identificadas son:
-
-- Memoria RAM inferior a 4 GB.
-- Procesador de capacidad limitada para cargas modernas.
-- Riesgo de lentitud al ejecutar varios servicios simultaneamente.
-- Recursos insuficientes para asumir sin pruebas la ejecucion local de modelos grandes.
-- Limitaciones para utilizar simultaneamente Docker, bases de datos y motores de inferencia.
-
-Por estas razones, no se debe instalar ni ejecutar infraestructura pesada sin comprobar primero sus requisitos y su consumo o la laptop o pc puede fallar al intentar correrlo.
-
-# 4. Estrategia de desarrollo
-
-Se adoptara una estrategia de desarrollo por etapas:
-
-1. Utilizar GitHub como repositorio principal.
-2. Utilizar GitHub Actions para ejecutar pruebas automatizadas.
-3. Mantener el clasificador ligero y separado de los servicios externos.
-4. Evaluar la API y la base de datos antes de integrarlas.
-5. Evitar ejecutar modelos grandes directamente en el equipo.
-6. Evaluar el endpoint compartido del curso para la inferencia cuando corresponda.
-7. Mantener documentadas las diferencias entre el equipo local y el entorno de despliegue.
-
-La utilizacion de servicios compartidos se limitara a los componentes que lo requieran. No se enviaran credenciales ni datos sensibles sin autorizacion.
-
-# 5. Herramientas previstas
-
-| Herramienta | Uso dentro del proyecto | Estado |
-|---|---|---|
-| GitHub | Control de versiones y repositorio | Disponible |
-| GitHub Actions | Pruebas automatizadas | Configurado |
-| Python 3.12 | Desarrollo del servicio | Pendiente de verificar |
-| FastAPI | API REST | Pendiente |
-| PostgreSQL 16 | Persistencia de inferencias | Pendiente |
-| Docker | Contenedorizacion | Pendiente |
-| Ollama o endpoint autorizado | Inferencia del modelo | Pendiente de caracterizacion |
-| k6 | Pruebas de carga | Pendiente |
-
-La tabla representa las herramientas previstas, no una afirmacion de que todas esten instaladas o funcionando estan en modo experimental.
-
-# 6. Criterios para seleccionar el motor de inferencia
-
-Antes de seleccionar el motor se evaluaran:
-
-- Compatibilidad con la arquitectura de la solucion.
-- Requisitos de memoria y procesamiento.
-- Disponibilidad del servicio.
-- Latencia de respuesta.
-- Limites de uso.
-- Seguridad y tratamiento de los datos.
-- Posibilidad de sustituir el motor sin modificar el clasificador principal.
-
-La seleccion final debe justificarse con documentacion y pruebas funcionales.
-
-# 7. Riesgos y medidas preventivas
-
-| Riesgo | Medida preventiva |
+| Herramienta | Resultado |
 |---|---|
-| Consumo excesivo de RAM | Evitar servicios pesados en el equipo local. |
-| Lentitud del procesador | Separar desarrollo, pruebas e inferencia. |
-| Dependencia de servicios externos | Mantener una interfaz desacoplada para el motor. |
-| Exposicion de credenciales | Utilizar variables de entorno y secretos protegidos. |
-| Diferencias entre entornos | Documentar versiones y probar la ejecucion reproducible. |
-| Fallos de conectividad | Registrar errores y definir respuestas controladas. |
+| Git | No reconocido como comando |
+| Docker | No reconocido como comando |
+| Docker Compose | No reconocido como comando |
+| Bash | No reconocido como comando |
+| Ollama | No reconocido como comando |
+| Geany | No localizado mediante where geany |
 
-# 8. Verificaciones pendientes
+La respuesta de `where geany` no demuestra que Geany no este instalado. Es necesario comprobar si abre desde el acceso directo o el menu de inicio.
 
-Las siguientes comprobaciones deben realizarse antes de declarar el entorno preparado:
+# 4. Recursos y limitaciones del equipo
 
-- [ ] Confirmar las versiones de Python y Git.
-- [ ] Verificar disponibilidad de Bash en un entorno compatible.
-- [ ] Comprobar si Docker puede utilizarse en el entorno asignado.
-- [ ] Identificar el endpoint compartido autorizado por el curso.
-- [ ] Obtener las caracteristicas del modelo o servicio de inferencia.
-- [ ] Registrar una primera medicion de latencia.
-- [ ] Documentar los resultados y las limitaciones encontradas.
+El equipo utilizado es un Acer Aspire 4253 con procesador AMD E-350 y 2 GB de RAM, segun los datos reportados anteriormente.
 
-# 9. Conclusion tecnica
+La memoria disponible no alcanza el minimo de 4 GB indicado para el entorno local completo de la guia.
 
-El equipo disponible presenta restricciones importantes para ejecutar simultaneamente una API, una base de datos, contenedores y un modelo de inteligencia artificial.
+Tambien se debe verificar desde Windows:
 
-Por ello, se priorizara una arquitectura ligera, modular y verificable. Las pruebas automatizadas se ejecutaran en GitHub Actions y la estrategia de inferencia se definira considerando los recursos disponibles y las alternativas autorizadas por el curso.
+- Memoria RAM total reconocida.
+- Espacio libre en la unidad del sistema.
+- Tipo de disco: SSD o HDD.
+- Estado de la virtualizacion.
 
-Las decisiones definitivas se tomaran despues de comprobar las herramientas y caracteristicas del servicio de inferencia.
+Estos datos deben completarse antes de cerrar la caracterizacion del hardware.
 
----
+# 5. Diferencia de versiones de Python
 
-**Autor:** Jose Jamir Poloche Vargas
+El equipo tiene Python 3.14.10. La guia utiliza Python 3.12 como version de referencia.
+
+No se debe asumir compatibilidad total de todas las dependencias con Python 3.14. Las pruebas de instalacion y ejecucion deben realizarse en un entorno controlado con la version requerida por el proyecto.
+
+# 6. Decision metodologica
+
+Se adopta una configuracion ligera correspondiente al perfil D descrito en la guia de aprendizaje.
+
+Las decisiones iniciales son:
+
+1. Mantener el desarrollo y la gestion del repositorio mediante GitHub.
+2. Utilizar el motor eco como alternativa local ligera.
+3. Utilizar el endpoint compartido del curso para las tareas de inferencia que lo requieran, si el instructor habilita el acceso.
+4. No instalar Docker Desktop, Ollama ni una maquina virtual pesada en el equipo personal mientras no se demuestre que los recursos lo permiten.
+5. Preparar los scripts de instalacion y diagnostico para un entorno Linux compatible.
+6. Registrar las versiones y los resultados reales de las pruebas, sin afirmar que una herramienta funciona cuando no se ha comprobado.
+
+Esta decision no elimina las evidencias exigidas. El repositorio seguira incluyendo los archivos, pruebas, documentacion y configuraciones solicitadas por la guia.
+
+# 7. Estado de las herramientas
+
+| Componente | Estado |
+|---|---|
+| Windows | Verificado |
+| Python | Verificado |
+| Git | Pendiente |
+| Geany | Pendiente de comprobacion grafica |
+| Bash | Pendiente |
+| Docker Engine | Pendiente en entorno Linux |
+| Docker Compose | Pendiente en entorno Linux |
+| Ollama | No previsto para el equipo personal en perfil D |
+| Endpoint compartido | Pendiente de datos y autorizacion del curso |
+
+# 8. Pendientes
+
+- Verificar RAM, disco y virtualizacion desde el Administrador de tareas y el Explorador de archivos.
+- Confirmar con el instructor el acceso al endpoint compartido.
+- Crear y probar `diagnostico.sh`.
+- Crear y probar `setup.sh` con protecciones para no instalar componentes pesados en equipos de recursos limitados.
+- Registrar los resultados de las pruebas en este documento.
+
+# 9. Conclusion
+
+El equipo dispone de Python y puede utilizarse para tareas ligeras. Sin embargo, no se ha comprobado la disponibilidad de Git, Bash, Docker ni Ollama desde CMD.
+
+La estrategia sera utilizar un entorno de trabajo acorde con los recursos disponibles y realizar las pruebas de despliegue en el entorno autorizado por el curso.
+
+Los resultados aqui registrados corresponden al diagnostico realizado y no representan pruebas de instalacion o despliegue que todavia no se han ejecutado.
