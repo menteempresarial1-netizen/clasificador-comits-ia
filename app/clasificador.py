@@ -64,6 +64,13 @@ PATRONES_FRASE = {
         "manual de usuario",
         "documentacion tecnica",
         "release notes"
+    ],
+    "test": [
+        "automated tests",
+        "unit tests",
+        "integration tests",
+        "regression tests",
+        "test coverage"
     ]
 }
 
