@@ -1,4 +1,3 @@
-
 # Este archivo contiene el clasificador de mensajes de commits.
 # Su trabajo es identificar el tipo de cambio sin confundir categorias.
 
@@ -7,20 +6,70 @@ import unicodedata  # Permite comparar palabras con o sin tildes.
 
 
 # Guardamos las palabras relacionadas con cada categoria.
-# Estas palabras se utilizan cuando no existe un prefijo explicito.
+# Se incluyen expresiones en espanol e ingles.
 
 CATEGORIAS = {
-    "feat": ["agrega", "agregar", "nuevo", "nueva", "implementa", "implementar", "funcionalidad"],
-    "fix": ["corrige", "corregir", "error", "bug", "arregla", "arreglar", "soluciona"],
-    "docs": ["documenta", "documentar", "documentacion", "readme", "manual"],
-    "test": ["tests", "prueba", "pruebas", "pytest", "unittest"],
-    "refactor": ["reorganiza", "reorganizar", "simplifica", "simplificar", "renombra", "renombrar"],
-    "chore": ["actualiza", "actualizar", "dependencias", "limpieza", "configuracion", "mantenimiento"],
+    "feat": [
+        "agrega", "agregar", "agregado", "crear", "crea",
+        "nuevo", "nueva", "funcionalidad", "implementa",
+        "implementar", "implementacion", "add", "added",
+        "adding", "create", "created", "new", "feature",
+        "introduce", "introducir"
+    ],
+
+    "fix": [
+        "corrige", "corregir", "correccion", "error",
+        "bug", "arregla", "arreglar", "soluciona",
+        "solucionar", "fix", "fixed", "fixes",
+        "resolve", "resolved", "repair", "repaired"
+    ],
+
+    "docs": [
+        "documenta", "documentar", "documentacion",
+        "document", "documentation", "readme", "manual",
+        "guide", "guia", "changelog", "documented"
+    ],
+
+    "test": [
+        "tests", "test", "testing", "prueba", "pruebas",
+        "pytest", "unittest", "tested", "testing"
+    ],
+
+    "refactor": [
+        "reorganiza", "reorganizar", "simplifica",
+        "simplificar", "renombra", "renombrar",
+        "refactor", "refactoring", "restructure",
+        "reorganize", "simplify", "rename"
+    ],
+
+    "chore": [
+        "actualiza", "actualizar", "dependencias",
+        "dependencia", "limpieza", "configuracion",
+        "mantenimiento", "update", "updated", "updating",
+        "dependencies", "dependency", "maintenance",
+        "configuration", "configure", "setup", "cleanup"
+    ],
+}
+
+
+# Guardamos expresiones completas que aportan contexto.
+# Ayudan a reconocer frases que una sola palabra no explica bien.
+
+PATRONES_FRASE = {
+    "docs": [
+        "installation guide",
+        "user guide",
+        "technical guide",
+        "guia de instalacion",
+        "manual de usuario",
+        "documentacion tecnica",
+        "release notes"
+    ]
 }
 
 
 # Guardamos las categorias permitidas.
-# El orden permite mantener una lista unica de categorias reconocidas.
+# Se conserva el mismo conjunto de categorias del motor anterior.
 
 CATEGORIAS_VALIDAS = tuple(CATEGORIAS.keys())
 
@@ -96,6 +145,16 @@ def clasificar_eco(mensaje):
 
         # Guardamos el resultado de esa categoria.
         puntuaciones[categoria] = coincidencias
+
+    # Revisamos las expresiones completas que aportan contexto.
+    # Cada frase reconocida suma dos puntos a su categoria.
+
+    for categoria, frases in PATRONES_FRASE.items():
+        for frase in frases:
+
+            # Comparamos la frase completa dentro del mensaje.
+            if frase in mensaje:
+                puntuaciones[categoria] += 2
 
     # Buscamos la puntuacion mas alta.
     puntuacion_maxima = max(puntuaciones.values())

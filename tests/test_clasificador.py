@@ -1,180 +1,66 @@
+# Importamos unittest para realizar pruebas automaticas.
+import unittest
+
+# Importamos la funcion que vamos a probar.
+from app.clasificador import clasificar_eco
 
 
-# Este archivo contiene el clasificador de mensajes de commits.
-# Su trabajo es identificar el tipo de cambio sin confundir categorias.
+# Creamos la clase que contiene las pruebas.
+class PruebasClasificador(unittest.TestCase):
 
-import re  # Permite reconocer prefijos y separar palabras.
-import unicodedata  # Permite comparar palabras con o sin tildes.
+    # Probamos si reconoce una nueva funcionalidad.
+    def test_clasifica_nueva_funcionalidad(self):
+        resultado = clasificar_eco("feat: agregar inicio de sesion")
+        self.assertEqual(resultado, "feat")
 
+    # Probamos si reconoce la correccion de un error.
+    def test_clasifica_correccion(self):
+        resultado = clasificar_eco("fix: corregir error al iniciar")
+        self.assertEqual(resultado, "fix")
 
-# Guardamos las palabras relacionadas con cada categoria.
-# Se incluyen expresiones en espanol e ingles.
+    # Probamos si reconoce cambios en la documentacion.
+    def test_clasifica_documentacion(self):
+        resultado = clasificar_eco("docs: actualizar el readme")
+        self.assertEqual(resultado, "docs")
 
-CATEGORIAS = {
-    "feat": [
-        "agrega", "agregar", "agregado", "crear", "crea",
-        "nuevo", "nueva", "funcionalidad", "implementa",
-        "implementar", "implementacion", "add", "added",
-        "adding", "create", "created", "new", "feature",
-        "introduce", "introducir"
-    ],
+    # Probamos si reconoce las pruebas del proyecto.
+    def test_clasifica_pruebas(self):
+        resultado = clasificar_eco("test: agregar pruebas automaticas")
+        self.assertEqual(resultado, "test")
 
-    "fix": [
-        "corrige", "corregir", "correccion", "error",
-        "bug", "arregla", "arreglar", "soluciona",
-        "solucionar", "fix", "fixed", "fixes",
-        "resolve", "resolved", "repair", "repaired"
-    ],
+    # Probamos si reconoce cambios de organizacion del codigo.
+    def test_clasifica_refactorizacion(self):
+        resultado = clasificar_eco("refactor: simplificar funciones")
+        self.assertEqual(resultado, "refactor")
 
-    "docs": [
-        "documenta", "documentar", "documentacion",
-        "document", "documentation", "readme", "manual",
-        "guide", "guia", "changelog", "documented"
-    ],
+    # Probamos si reconoce tareas de mantenimiento.
+    def test_clasifica_mantenimiento(self):
+        resultado = clasificar_eco("chore: actualizar dependencias")
+        self.assertEqual(resultado, "chore")
 
-    "test": [
-        "tests", "test", "testing", "prueba", "pruebas",
-        "pytest", "unittest", "tested", "testing"
-    ],
+    # Probamos que devuelva otros cuando no reconoce el mensaje.
+    def test_clasifica_mensaje_desconocido(self):
+        resultado = clasificar_eco("cambio sin categoria")
+        self.assertEqual(resultado, "otros")
 
-    "refactor": [
-        "reorganiza", "reorganizar", "simplifica",
-        "simplificar", "renombra", "renombrar",
-        "refactor", "refactoring", "restructure",
-        "reorganize", "simplify", "rename"
-    ],
+    # Comprobamos que no acepte datos que no sean texto.
+    def test_rechaza_datos_que_no_son_texto(self):
+        with self.assertRaises(TypeError):
+            clasificar_eco(123)
 
-    "chore": [
-        "actualiza", "actualizar", "dependencias",
-        "dependencia", "limpieza", "configuracion",
-        "mantenimiento", "update", "updated", "updating",
-        "dependencies", "dependency", "maintenance",
-        "configuration", "configure", "setup", "cleanup"
-    ],
-}
+    # Comprobamos que no acepte mensajes vacios.
+    def test_rechaza_mensaje_vacio(self):
+        with self.assertRaises(ValueError):
+            clasificar_eco("   ")
 
+    # Comprobamos que no acepte mensajes muy largos.
+    def test_rechaza_mensaje_demasiado_largo(self):
+        mensaje = "a" * 501
 
-# Guardamos expresiones completas que aportan contexto.
-# Ayudan a reconocer frases que una sola palabra no explica bien.
-
-PATRONES_FRASE = {
-    "docs": [
-        "installation guide",
-        "user guide",
-        "technical guide",
-        "guia de instalacion",
-        "manual de usuario",
-        "documentacion tecnica",
-        "release notes"
-    ]
-}
+        with self.assertRaises(ValueError):
+            clasificar_eco(mensaje)
 
 
-# Guardamos las categorias permitidas.
-# Se conserva el mismo conjunto de categorias del motor anterior.
-
-CATEGORIAS_VALIDAS = tuple(CATEGORIAS.keys())
-
-
-# Creamos una funcion para normalizar el texto.
-# Asi podemos comparar palabras con o sin tildes.
-
-def normalizar_texto(texto):
-
-    # Convertimos el texto a minusculas.
-    texto = texto.lower()
-
-    # Separamos las letras de sus marcas de acento.
-    texto = unicodedata.normalize("NFD", texto)
-
-    # Eliminamos las marcas de acento.
-    texto = "".join(
-        caracter for caracter in texto
-        if unicodedata.category(caracter) != "Mn"
-    )
-
-    # Devolvemos el texto preparado para comparar.
-    return texto
-
-
-# Creamos la funcion principal del clasificador.
-def clasificar_eco(mensaje):
-
-    # Comprobamos que el dato recibido sea texto.
-    if not isinstance(mensaje, str):
-        raise TypeError("El mensaje debe ser texto.")
-
-    # Quitamos espacios innecesarios.
-    mensaje = mensaje.strip()
-
-    # No permitimos mensajes vacios.
-    if not mensaje:
-        raise ValueError("El mensaje no puede estar vacio.")
-
-    # Limitamos la longitud del mensaje.
-    if len(mensaje) > 500:
-        raise ValueError("El mensaje supera los 500 caracteres.")
-
-    # Normalizamos el texto para facilitar su analisis.
-    mensaje = normalizar_texto(mensaje)
-
-    # Buscamos una categoria escrita directamente al comienzo.
-    # Tambien aceptamos formatos como feat(api): o fix(login):.
-
-    prefijo = re.match(
-        r"^(feat|fix|docs|test|refactor|chore)(?:\([a-z0-9._/-]+\))?!?:",
-        mensaje
-    )
-
-    # Si existe un prefijo valido, tiene prioridad absoluta.
-    if prefijo:
-        return prefijo.group(1)
-
-    # Separamos el mensaje en palabras.
-    palabras = re.findall(r"[a-z0-9]+", mensaje)
-
-    # Guardamos la puntuacion de cada categoria.
-    puntuaciones = {}
-
-    # Revisamos las palabras clave de cada categoria.
-    for categoria, palabras_clave in CATEGORIAS.items():
-
-        # Contamos las coincidencias encontradas.
-        coincidencias = sum(
-            1 for palabra in palabras_clave
-            if palabra in palabras
-        )
-
-        # Guardamos el resultado de esa categoria.
-        puntuaciones[categoria] = coincidencias
-
-    # Revisamos las expresiones completas que aportan contexto.
-    # Cada frase reconocida suma dos puntos a su categoria.
-
-    for categoria, frases in PATRONES_FRASE.items():
-        for frase in frases:
-
-            # Comparamos la frase completa dentro del mensaje.
-            if frase in mensaje:
-                puntuaciones[categoria] += 2
-
-    # Buscamos la puntuacion mas alta.
-    puntuacion_maxima = max(puntuaciones.values())
-
-    # Si no encontramos coincidencias, devolvemos otros.
-    if puntuacion_maxima == 0:
-        return "otros"
-
-    # Guardamos las categorias que tienen la puntuacion mas alta.
-    mejores_categorias = [
-        categoria
-        for categoria, puntuacion in puntuaciones.items()
-        if puntuacion == puntuacion_maxima
-    ]
-
-    # Si hay empate, no inventamos una clasificacion.
-    if len(mejores_categorias) != 1:
-        return "otros"
-
-    # Devolvemos la unica categoria con mayor puntuacion.
-    return mejores_categorias[0]
+# Ejecutamos las pruebas cuando abrimos este archivo directamente.
+if __name__ == "__main__":
+    unittest.main()
