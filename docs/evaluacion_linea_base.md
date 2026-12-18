@@ -2,26 +2,28 @@
 
 # 1. Objetivo
 
-Registrar el comportamiento inicial del clasificador antes de modificar sus reglas, incorporar nuevas categorias o implementar mecanismos de aprendizaje.
+Registrar el comportamiento del motor antes de iniciar nuevas modificaciones. Esta linea base permite comparar futuras versiones sin confundir pruebas funcionales con precision de clasificacion.
 
 # 2. Conjunto evaluado
 
 - Mensajes evaluados: 30
 - Idiomas incluidos: 9
-- Aciertos: 17
-- Errores: 13
-- Precision observada: 56.67%
+- Aciertos: 19
+- Errores: 11
+- Precision observada: 63.33%
+- Fuente de la medicion: GitHub Actions, ejecucion 50215189303.
+- Commit evaluado: 2cde4bf9c628bf3477239acb86bf2a4bf17c4789e6d13afd8678b20a9cdcb4ba.
 
 # 3. Resultados por idioma
 
 | Idioma | Aciertos | Total | Precision |
 |---|---:|---:|---:|
 | Espanol | 5 | 5 | 100% |
-| Ingles | 3 | 5 | 60% |
+| Ingles | 4 | 5 | 80% |
 | Chino | 2 | 5 | 40% |
 | Ruso | 2 | 5 | 40% |
 | Arabe | 1 | 2 | 50% |
-| Frances | 1 | 2 | 50% |
+| Frances | 2 | 2 | 100% |
 | Portugues | 1 | 2 | 50% |
 | Japones | 1 | 2 | 50% |
 | Coreano | 1 | 2 | 50% |
@@ -31,33 +33,50 @@ Registrar el comportamiento inicial del clasificador antes de modificar sus regl
 | Tipo de entrada | Aciertos | Total | Precision |
 |---|---:|---:|---:|
 | Con prefijo convencional | 12 | 12 | 100% |
-| Sin prefijo | 5 | 18 | 27.78% |
+| Sin prefijo | 7 | 18 | 38.89% |
 
-# 5. Problemas identificados
+# 5. Errores observados
 
-1. El motor tiene vocabulario limitado principalmente al espanol.
-2. La expresion regular actual no reconoce adecuadamente todos los sistemas de escritura.
-3. El motor no interpreta el significado general de los mensajes.
-4. Los mensajes sin prefijo presentan una tasa elevada de clasificacion incorrecta.
-5. El clasificador todavia no implementa las once categorias convencionales definidas en la documentacion.
+| Idioma | Mensaje | Esperado | Obtenido |
+|---|---|---|---|
+| Ingles | add automated tests | test | otros |
+| Chino | 修复登录验证错误 | fix | otros |
+| Chino | 添加自动化测试 | test | otros |
+| Chino | 重构数据库服务 | refactor | otros |
+| Ruso | добавить новую функцию | feat | otros |
+| Ruso | добавить автоматические тесты | test | otros |
+| Ruso | реорганизовать структуру проекта | refactor | otros |
+| Arabe | إصلاح خطأ تسجيل الدخول | fix | otros |
+| Portugues | corrigir erro de autenticação | fix | otros |
+| Japones | ログインエラーを修正 | fix | otros |
+| Coreano | 로그인 오류 수정 | fix | otros |
 
-# 6. Limitaciones de esta evaluacion
+# 6. Problemas identificados
 
-Los 30 mensajes utilizados son ejemplos preparados para una primera evaluacion diagnostica. No constituyen una muestra estadistica de todos los commits existentes.
+1. El motor reconoce correctamente los doce mensajes que contienen un prefijo convencional de las seis categorias implementadas.
+2. Sin prefijo, la cobertura baja a 7 aciertos de 18 mensajes.
+3. El vocabulario esta concentrado principalmente en espanol e ingles.
+4. La expresion regular actual extrae palabras usando caracteres latinos y numeros; no segmenta adecuadamente otros sistemas de escritura.
+5. La coincidencia por palabras puede producir empates. Por ejemplo, "add automated tests" contiene una señal de funcionalidad y otra de pruebas.
+6. La taxonomia documenta once categorias convencionales, pero el motor actual implementa seis categorias principales y "otros".
 
-Los resultados no deben interpretarse como una medicion universal de precision.
+# 7. Limitaciones de esta evaluacion
 
-# 7. Decisiones
+Los 30 mensajes son ejemplos diagnosticos preparados para comprobar comportamientos concretos. No constituyen una muestra estadistica representativa de todos los commits ni permiten afirmar precision universal por idioma.
 
-- Conservar el clasificador actual sin modificaciones durante esta etapa.
-- Ampliar el conjunto de evaluacion con mensajes reales y verificables.
-- Incorporar ejemplos de las once categorias.
-- Evaluar idiomas y sistemas de escritura diferentes.
-- Medir los errores antes de modificar el motor.
-- Mantener una referencia que permita comparar futuras versiones.
+Esta medicion se conserva como referencia. No se deben modificar sus etiquetas ni utilizar sus mensajes para ajustar reglas durante el desarrollo. Las mejoras se trabajaran con un conjunto de desarrollo independiente y despues se mediran contra esta linea base.
 
-# 8. Estado
+# 8. Decisiones
 
-Primera linea base registrada.
+- Mantener este resultado como linea base historica.
+- No modificar los 30 mensajes de evaluacion ni sus etiquetas durante el ajuste.
+- Crear casos de desarrollo independientes para cada mejora.
+- Incorporar cambios pequenos, justificables y cubiertos por pruebas.
+- Medir nuevamente los 30 mensajes solo despues de cerrar cada version candidata.
+- Mantener separadas las pruebas funcionales, el conjunto de desarrollo y la evaluacion diagnostica.
 
-El motor todavia requiere mejoras de cobertura linguistica, reconocimiento semantico y clasificacion de categorias adicionales.
+# 9. Estado
+
+Linea base verificada en GitHub Actions: 19 aciertos de 30 mensajes (63.33%).
+
+La siguiente etapa es ampliar la cobertura linguistica y resolver conflictos de clasificacion mediante cambios controlados y pruebas independientes.
